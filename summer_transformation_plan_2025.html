@@ -1,0 +1,1716 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dim: #6B5520;
+    --dark: #0A0A0A;
+    --surface: #111111;
+    --surface2: #181818;
+    --surface3: #222222;
+    --border: rgba(201,168,76,0.18);
+    --border-bright: rgba(201,168,76,0.45);
+    --text: #F0EDE6;
+    --text-muted: #8A8680;
+    --text-dim: #5A5650;
+    --red: #E05252;
+    --green: #52C97A;
+    --blue: #5299E0;
+    --purple: #9B72E0;
+  }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .hero {
+    background: linear-gradient(180deg, #0F0E0A 0%, #0A0A0A 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 1.5rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .hero-subtitle {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 8vw, 68px);
+    letter-spacing: 3px;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .hero-title span { color: var(--gold); }
+  .hero-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .hero-stat {
+    text-align: center;
+  }
+  .hero-stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+
+  .nav {
+    display: flex;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    scrollbar-width: none;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    flex-shrink: 0;
+    padding: 0.85rem 1.25rem;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-btn:hover { color: var(--text); }
+  .nav-btn.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  .tab { display: none; padding: 1.5rem; max-width: 760px; margin: 0 auto; }
+  .tab.active { display: block; }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 0.25rem;
+  }
+  .section-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .card-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .card-title i { font-size: 16px; }
+
+  .time-block {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+    align-items: flex-start;
+  }
+  .time-tag {
+    background: var(--surface3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--gold);
+    white-space: nowrap;
+    min-width: 72px;
+    text-align: center;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+  }
+  .time-content {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .time-content strong { color: var(--text); font-weight: 600; }
+  .time-note {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .pill {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin: 2px;
+  }
+  .pill-gold { background: rgba(201,168,76,0.15); color: var(--gold); border: 1px solid rgba(201,168,76,0.3); }
+  .pill-green { background: rgba(82,201,122,0.12); color: var(--green); border: 1px solid rgba(82,201,122,0.25); }
+  .pill-red { background: rgba(224,82,82,0.12); color: var(--red); border: 1px solid rgba(224,82,82,0.25); }
+  .pill-blue { background: rgba(82,153,224,0.12); color: var(--blue); border: 1px solid rgba(82,153,224,0.25); }
+  .pill-purple { background: rgba(155,114,224,0.12); color: var(--purple); border: 1px solid rgba(155,114,224,0.25); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem; }
+  @media(max-width: 520px) { .grid-2 { grid-template-columns: 1fr; } .grid-3 { grid-template-columns: 1fr 1fr; } }
+
+  .stat-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  .workout-day {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+  }
+  .workout-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 1.25rem;
+    cursor: pointer;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .workout-header:hover { background: var(--surface2); }
+  .workout-header.open { border-bottom-color: var(--border); }
+  .workout-day-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .day-badge {
+    background: var(--gold);
+    color: #000;
+    font-weight: 700;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+  }
+  .day-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .day-focus {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 1px;
+  }
+  .workout-content { display: none; padding: 1rem 1.25rem; }
+  .workout-content.open { display: block; }
+
+  .exercise-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto;
+    gap: 0.5rem 1rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+    font-size: 13px;
+  }
+  .exercise-row:last-child { border-bottom: none; }
+  .ex-name { font-weight: 500; color: var(--text); }
+  .ex-sets { color: var(--gold); font-weight: 600; font-size: 12px; }
+  .ex-reps { color: var(--text-muted); font-size: 12px; }
+  .ex-rest { color: var(--text-dim); font-size: 11px; }
+  .ex-header {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto;
+    gap: 0.5rem 1rem;
+    padding: 0 0 0.5rem;
+    border-bottom: 1px solid var(--border-bright);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+    font-weight: 600;
+  }
+
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .checklist-item:last-child { border-bottom: none; }
+  .check-box {
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid var(--border-bright);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+  .check-box.checked {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+  .check-box.checked::after {
+    content: '✓';
+    color: #000;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .check-label { font-size: 13px; color: var(--text); line-height: 1.4; }
+  .check-label.checked { color: var(--text-dim); text-decoration: line-through; }
+
+  .progress-bar-wrap {
+    background: var(--surface3);
+    border-radius: 4px;
+    height: 6px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+  .progress-bar {
+    height: 100%;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--gold-dim), var(--gold));
+    transition: width 0.5s ease;
+  }
+
+  .milestone {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+  .milestone:last-child { border-bottom: none; }
+  .milestone-dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+  .milestone-day { font-weight: 600; color: var(--text); font-size: 14px; margin-bottom: 4px; }
+  .milestone-items { font-size: 13px; color: var(--text-muted); }
+  .milestone-items li { margin-bottom: 3px; padding-left: 12px; position: relative; }
+  .milestone-items li::before { content: '→'; position: absolute; left: 0; color: var(--gold); font-size: 10px; top: 2px; }
+
+  .skincare-step {
+    display: flex;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+  .skincare-step:last-child { border-bottom: none; }
+  .step-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: #000;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-info { flex: 1; }
+  .step-product { font-weight: 600; font-size: 13px; color: var(--text); }
+  .step-how { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  .nutrition-macro {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+  }
+  .macro-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    line-height: 1;
+  }
+  .macro-unit { font-size: 14px; color: var(--text-muted); }
+  .macro-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+
+  .habit-week {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: 0.5rem;
+  }
+  .habit-day-cell {
+    aspect-ratio: 1;
+    border-radius: 4px;
+    background: var(--surface3);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    color: var(--text-dim);
+    font-weight: 600;
+  }
+  .habit-day-cell.done {
+    background: rgba(201,168,76,0.25);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .habit-day-cell.done::after { content: '✓'; font-size: 10px; }
+  .habit-day-cell:not(.done):hover { border-color: var(--border-bright); }
+
+  .habit-row {
+    margin-bottom: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+  }
+  .habit-row-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+  }
+  .habit-name { font-size: 13px; font-weight: 600; color: var(--text); }
+  .habit-streak { font-size: 11px; color: var(--gold); }
+  .day-labels {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: 4px;
+  }
+  .day-label-cell {
+    text-align: center;
+    font-size: 9px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+  }
+
+  .mistake-card {
+    background: var(--surface);
+    border: 1px solid rgba(224,82,82,0.25);
+    border-left: 3px solid var(--red);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.75rem;
+  }
+  .mistake-title { font-size: 13px; font-weight: 600; color: var(--red); margin-bottom: 4px; }
+  .mistake-fix { font-size: 12px; color: var(--text-muted); }
+  .mistake-fix strong { color: var(--green); }
+
+  .confidence-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.75rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .conf-week-badge {
+    background: var(--surface3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    color: var(--gold);
+    white-space: nowrap;
+    flex-shrink: 0;
+    text-align: center;
+    min-width: 52px;
+  }
+  .conf-content { flex: 1; }
+  .conf-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .conf-desc { font-size: 12px; color: var(--text-muted); }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 1.25rem 0;
+  }
+
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-label { color: var(--text-muted); }
+  .info-value { color: var(--text); font-weight: 500; }
+
+  .tab-intro {
+    background: linear-gradient(135deg, rgba(201,168,76,0.06), transparent);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .tab-intro strong { color: var(--gold); }
+
+  .posture-item {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .posture-item:last-child { border-bottom: none; }
+  .posture-name { font-weight: 600; color: var(--text); }
+  .posture-desc { color: var(--text-muted); font-size: 12px; margin-top: 2px; }
+
+  .timeline-bar {
+    display: flex;
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 1rem 0;
+    background: var(--surface3);
+  }
+  .timeline-seg {
+    transition: flex 0.3s;
+  }
+  .seg-1 { background: #4A6741; flex: 30; }
+  .seg-2 { background: #8A9A3A; flex: 30; }
+  .seg-3 { background: var(--gold); flex: 30; }
+
+  .back-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .back-item:last-child { border-bottom: none; }
+  .back-cat {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+    min-width: 70px;
+    padding-top: 1px;
+    font-weight: 600;
+  }
+  .back-desc { color: var(--text); line-height: 1.4; }
+  .back-desc .note { color: var(--text-muted); font-size: 11px; display: block; margin-top: 2px; }
+
+  .water-tracker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0.75rem 0;
+  }
+  .water-cup {
+    width: 40px;
+    height: 48px;
+    border: 1.5px solid var(--border-bright);
+    border-radius: 0 0 6px 6px;
+    border-top: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.15s;
+  }
+  .water-cup::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 0%;
+    background: rgba(82,153,224,0.5);
+    transition: height 0.3s ease;
+    border-radius: 0 0 5px 5px;
+  }
+  .water-cup.filled::before { height: 100%; }
+  .water-cup.filled { border-color: var(--blue); }
+  .water-cup-label {
+    text-align: center;
+    font-size: 9px;
+    color: var(--text-dim);
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .water-count {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--blue);
+  }
+  .water-total { font-size: 11px; color: var(--text-muted); }
+
+  .meal-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+  }
+  .meal-name { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .meal-macros { font-size: 11px; color: var(--text-muted); margin-bottom: 6px; }
+  .meal-items { font-size: 12px; color: var(--text-muted); }
+  .meal-items li { padding: 1px 0 1px 12px; position: relative; }
+  .meal-items li::before { content: '·'; position: absolute; left: 0; color: var(--gold); }
+
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-subtitle">Summer 2025 · Mechanicsburg, PA</div>
+  <div class="hero-title">THE <span>ASCENSION</span><br>PROTOCOL</div>
+  <div class="hero-meta">June 1 → September 1 · 92 Days · 10th Grade Transformation</div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">122</div>
+      <div class="hero-stat-label">Start (lbs)</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">→</div>
+      <div class="hero-stat-label"></div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">140</div>
+      <div class="hero-stat-label">Target (lbs)</div>
+    </div>
+    <div class="hero-stat" style="border-left:1px solid rgba(201,168,76,0.2);padding-left:2rem;">
+      <div class="hero-stat-num">5'9"</div>
+      <div class="hero-stat-label">Height</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">92</div>
+      <div class="hero-stat-label">Days</div>
+    </div>
+  </div>
+</div>
+
+<nav class="nav" id="mainNav">
+  <button class="nav-btn active" onclick="showTab('schedule')">Schedule</button>
+  <button class="nav-btn" onclick="showTab('gym')">Gym Plan</button>
+  <button class="nav-btn" onclick="showTab('nutrition')">Nutrition</button>
+  <button class="nav-btn" onclick="showTab('skincare')">Appearance</button>
+  <button class="nav-btn" onclick="showTab('sleep')">Sleep</button>
+  <button class="nav-btn" onclick="showTab('posture')">Posture</button>
+  <button class="nav-btn" onclick="showTab('confidence')">Confidence</button>
+  <button class="nav-btn" onclick="showTab('timeline')">Timeline</button>
+  <button class="nav-btn" onclick="showTab('tracker')">Tracker</button>
+  <button class="nav-btn" onclick="showTab('checklist')">Back-to-School</button>
+  <button class="nav-btn" onclick="showTab('mistakes')">Mistakes</button>
+</nav>
+
+<!-- SCHEDULE TAB -->
+<div class="tab active" id="tab-schedule">
+  <div class="tab-intro">
+    <strong>The Non-Negotiable Rule:</strong> Consistency beats intensity. Every single day from June 1 to September 1 you follow this schedule. No exceptions. The compound effect of 92 days of this protocol will produce a visible transformation.
+  </div>
+
+  <div class="section-title">Daily Schedule</div>
+  <div class="section-sub">Gym days (Mon/Tue/Thu/Fri/Sat) · Rest days (Wed/Sun)</div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-sun" aria-hidden="true"></i> Morning Block</div>
+    <div class="time-block">
+      <div class="time-tag">6:30 AM</div>
+      <div class="time-content"><strong>Wake up.</strong> No snooze — alarm goes off, feet hit the floor. Open blackout curtains immediately. Drink 500ml water within 5 minutes.<div class="time-note">Why: cortisol awakening response peaks here — use it for energy, not sleep.</div></div>
+    </div>
+    <div class="time-block">
+      <div class="time-tag">6:35 AM</div>
+      <div class="time-content"><strong>Hydration + sunlight.</strong> Step outside for 5–10 min of direct morning sunlight (no sunscreen yet). This sets your circadian rhythm and boosts serotonin.<div class="time-note">If overcast, still go outside — indirect light works.</div></div>
+    </div>
+    <div class="time-block">
+      <div class="time-tag">6:45 AM</div>
+      <div class="time-content"><strong>Morning skincare routine.</strong> Cleanser → niacinamide → peptide booster → moisturizer → SPF 50. Full routine, no skipping.</div>
+    </div>
+    <div class="time-block">
+      <div class="time-tag">7:00 AM</div>
+      <div class="time-content"><strong>Breakfast (pre-workout meal).</strong> High protein, moderate carbs. Eat within 90 min of waking to break overnight fast and fuel training.<div class="time-note">Target: 40–50g protein, 60–80g carbs</div></div>
+    </div>
+    <div class="time-block">
+      <div class="time-tag">7:30 AM</div>
+      <div class="time-content"><strong>Posture + mobility warm-up.</strong> 10 min: chin tucks, wall angels, dead hangs, hip flexor stretch. Do this before gym and on rest days.<div class="time-note">Posture improvement is one of the highest-ROI looksmax changes.</div></div>
+    </div>
+    <div class="time-block">
+      <div class="time-tag">8:00 AM</div>
+      <div class="time-content"><strong>Walk to Planet Fitness.</strong> Walk or cycle — no driving if possible. Gets your steps up + outdoor light exposure.</div>
+    </div>
+    <div class="time-block">
+      <div class="time-tag">8:15 AM</div>
+      <div class="time-content"><strong>Gym session.</strong> 60–75 min max. Warm-up → main lifts → accessories → brief cool-down stretch.</div>
+    </div>
+    <div class="time-block">
+      <div class="time-tag">9:45 AM</div>
+      <div class="time-content"><strong>Post-workout nutrition.</strong> Within 30 min of finishing. Protein shake + fast carbs (banana, rice cakes, white rice).<div class="time-note">This is the most critical meal window for muscle building.</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-clock" aria-hidden="true"></i> Midday Block</div>
+    <div class="time-block">
+      <div class="time-tag">10:30 AM</div>
+      <div class="time-content"><strong>Second meal.</strong> Lean protein + complex carbs + vegetables. Lunch should be your biggest meal of the day.</div>
+    </div>
+    <div class="time-block">
+      <div class="time-tag">11:00 AM</div>
+      <div class="time-content"><strong>Outdoor activity / steps.</strong> Walk, play basketball, swim, or do any outdoor activity for 45–60 min. Sunlight = vitamin D = better mood, testosterone, sleep quality.</div>
+    </div>
+    <div class="time-block">
+      <div class="time-tag">12:30 PM</div>
+      <div class="time-content"><strong>Free time / productive hobbies.</strong> Read, learn skills, work on social presence. Avoid mindless phone scrolling — it kills confidence and dopamine sensitivity.</div>
+    </div>
+    <div class="time-block">
+      <div class="time-tag">2:00 PM</div>
+      <div class="time-content"><strong>Midday snack.</strong> Greek yogurt + fruit, or cottage cheese + almonds. Keep hitting protein targets.</div>
+    </div>
+    <div class="time-block">
+      <div class="time-tag">2:30 PM</div>
+      <div class="time-content"><strong>Optional: 20-min nap.</strong> Only if sleep-deprived. Set alarm — over 25 min enters deep sleep and causes grogginess.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-moon" aria-hidden="true"></i> Evening Block</div>
+    <div class="time-block">
+      <div class="time-tag">5:00 PM</div>
+      <div class="time-content"><strong>Dinner.</strong> Protein + fats + vegetables. Reduce simple carbs in the evening — you don't need the glucose load before sleep.</div>
+    </div>
+    <div class="time-block">
+      <div class="time-tag">6:30 PM</div>
+      <div class="time-content"><strong>Evening walk.</strong> 20–30 min outdoor walk. Final sunlight exposure of the day. Also helps with step count goal (10,000+ daily).</div>
+    </div>
+    <div class="time-block">
+      <div class="time-tag">7:30 PM</div>
+      <div class="time-content"><strong>Wind-down begins.</strong> Dim all lights. No bright overhead lighting — use lamp or warm bulb. Begin relaxing (music, light reading). NO social media.</div>
+    </div>
+    <div class="time-block">
+      <div class="time-tag">8:30 PM</div>
+      <div class="time-content"><strong>Night skincare routine.</strong> Double cleanse if wore sunscreen → niacinamide → peptide booster → moisturizer (heavier application than AM).</div>
+    </div>
+    <div class="time-block">
+      <div class="time-tag">9:00 PM</div>
+      <div class="time-content"><strong>Grooming check.</strong> Shower (if not done post-gym), brush + floss teeth, apply chapstick, do hair routine if needed for next day.</div>
+    </div>
+    <div class="time-block">
+      <div class="time-tag">9:30 PM</div>
+      <div class="time-content"><strong>Phone face-down.</strong> Read, journal, or do light stretching. This is your screen-free hour. Critical for melatonin production.</div>
+    </div>
+    <div class="time-block">
+      <div class="time-tag">10:00 PM</div>
+      <div class="time-content"><strong>Sleep.</strong> Lights out. Room 65–68°F. Phone out of reach. 8.5 hrs sleep target — wake up 6:30 AM.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-droplet" aria-hidden="true"></i> Daily Hydration Protocol</div>
+    <div class="tab-intro" style="margin-bottom:1rem;">
+      Target: <strong>3–4 liters per day.</strong> At 122 lbs / 5'9" you are training hard — dehydration tanks energy, kills skin quality, and hurts gains. Don't sip; schedule it.
+    </div>
+    <div class="info-row"><span class="info-label">6:30 AM wake-up</span><span class="info-value">500ml immediately</span></div>
+    <div class="info-row"><span class="info-label">Pre-workout</span><span class="info-value">500ml (30 min before)</span></div>
+    <div class="info-row"><span class="info-label">During workout</span><span class="info-value">750ml–1L sipped throughout</span></div>
+    <div class="info-row"><span class="info-label">Post-workout</span><span class="info-value">500ml</span></div>
+    <div class="info-row"><span class="info-label">With each meal</span><span class="info-value">300–400ml</span></div>
+    <div class="info-row"><span class="info-label">Evening</span><span class="info-value">300ml (stop 1hr before bed to avoid waking up)</span></div>
+    <div class="info-row"><span class="info-label">Electrolytes</span><span class="info-value">Add pinch of sea salt to morning water, or use LMNT/DripDrop</span></div>
+    <div style="margin-top:1rem;">
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:4px;">
+        <span class="pill pill-red">Avoid: Soda & energy drinks</span>
+        <span class="pill pill-red">Avoid: Juice (empty sugar)</span>
+        <span class="pill pill-green">OK: Black coffee (1–2 cups AM only)</span>
+        <span class="pill pill-green">OK: Green tea</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GYM TAB -->
+<div class="tab" id="tab-gym">
+  <div class="tab-intro">
+    At 5'9" / 122 lbs you are in a <strong>lean bulk</strong>. Your CNS (nervous system) is still developing at 15 — this program prioritizes compound movements, form mastery, and progressive overload. No ego lifting. Planet Fitness has everything you need.
+  </div>
+
+  <div class="section-title">Weekly Split</div>
+  <div class="section-sub">5 days training · 2 days active recovery</div>
+
+  <div class="grid-3" style="margin-bottom:1.25rem;">
+    <div class="stat-card"><div class="stat-num">5</div><div class="stat-label">Training Days</div></div>
+    <div class="stat-card"><div class="stat-num">75</div><div class="stat-label">Min Per Session</div></div>
+    <div class="stat-card"><div class="stat-num">18</div><div class="stat-label">lbs To Gain</div></div>
+  </div>
+
+  <div id="workoutDays">
+
+    <div class="workout-day">
+      <div class="workout-header" onclick="toggleDay(this)">
+        <div class="workout-day-label">
+          <div class="day-badge">MON</div>
+          <div><div class="day-name">Push — Chest, Shoulders, Triceps</div><div class="day-focus">Volume focus · Horizontal + vertical pressing</div></div>
+        </div>
+        <i class="ti ti-chevron-down" style="color:var(--gold);font-size:16px;transition:transform 0.2s;" aria-hidden="true"></i>
+      </div>
+      <div class="workout-content">
+        <div class="ex-header"><span>Exercise</span><span>Sets</span><span>Reps</span><span>Rest</span></div>
+        <div class="exercise-row"><span class="ex-name">Barbell / Smith Machine Bench Press</span><span class="ex-sets">4</span><span class="ex-reps">6–10</span><span class="ex-rest">2–3 min</span></div>
+        <div class="exercise-row"><span class="ex-name">Incline DB Press</span><span class="ex-sets">3</span><span class="ex-reps">8–12</span><span class="ex-rest">90 sec</span></div>
+        <div class="exercise-row"><span class="ex-name">Cable Lateral Raise</span><span class="ex-sets">4</span><span class="ex-reps">12–15</span><span class="ex-rest">60 sec</span></div>
+        <div class="exercise-row"><span class="ex-name">DB Overhead Press</span><span class="ex-sets">3</span><span class="ex-reps">8–12</span><span class="ex-rest">90 sec</span></div>
+        <div class="exercise-row"><span class="ex-name">Chest Fly Machine</span><span class="ex-sets">3</span><span class="ex-reps">12–15</span><span class="ex-rest">60 sec</span></div>
+        <div class="exercise-row"><span class="ex-name">Tricep Pushdown (Cable)</span><span class="ex-sets">3</span><span class="ex-reps">12–15</span><span class="ex-rest">60 sec</span></div>
+        <div class="exercise-row"><span class="ex-name">Overhead Tricep Extension</span><span class="ex-sets">3</span><span class="ex-reps">12–15</span><span class="ex-rest">60 sec</span></div>
+        <div style="margin-top:0.75rem;font-size:12px;color:var(--text-muted);">
+          <span class="pill pill-gold">Warm-up: 10 min</span>
+          <span class="pill pill-blue">Cool-down: band pull-aparts 3×15</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="workout-day">
+      <div class="workout-header" onclick="toggleDay(this)">
+        <div class="workout-day-label">
+          <div class="day-badge">TUE</div>
+          <div><div class="day-name">Pull — Back, Biceps, Rear Delts</div><div class="day-focus">Width + thickness · Row heavy</div></div>
+        </div>
+        <i class="ti ti-chevron-down" style="color:var(--gold);font-size:16px;transition:transform 0.2s;" aria-hidden="true"></i>
+      </div>
+      <div class="workout-content">
+        <div class="ex-header"><span>Exercise</span><span>Sets</span><span>Reps</span><span>Rest</span></div>
+        <div class="exercise-row"><span class="ex-name">Lat Pulldown (Wide Grip)</span><span class="ex-sets">4</span><span class="ex-reps">8–12</span><span class="ex-rest">2 min</span></div>
+        <div class="exercise-row"><span class="ex-name">Seated Cable Row (Close Grip)</span><span class="ex-sets">4</span><span class="ex-reps">8–12</span><span class="ex-rest">90 sec</span></div>
+        <div class="exercise-row"><span class="ex-name">Chest-Supported DB Row</span><span class="ex-sets">3</span><span class="ex-reps">10–12</span><span class="ex-rest">90 sec</span></div>
+        <div class="exercise-row"><span class="ex-name">Face Pulls (Cable, rope)</span><span class="ex-sets">4</span><span class="ex-reps">15–20</span><span class="ex-rest">60 sec</span></div>
+        <div class="exercise-row"><span class="ex-name">Straight Arm Pulldown</span><span class="ex-sets">3</span><span class="ex-reps">12–15</span><span class="ex-rest">60 sec</span></div>
+        <div class="exercise-row"><span class="ex-name">EZ Bar Curl</span><span class="ex-sets">3</span><span class="ex-reps">10–12</span><span class="ex-rest">90 sec</span></div>
+        <div class="exercise-row"><span class="ex-name">Hammer Curl (DB)</span><span class="ex-sets">3</span><span class="ex-reps">12</span><span class="ex-rest">60 sec</span></div>
+        <div class="exercise-row"><span class="ex-name">Dead Hang (bar)</span><span class="ex-sets">3</span><span class="ex-reps">30–60 sec</span><span class="ex-rest">60 sec</span></div>
+        <div style="margin-top:0.75rem;font-size:12px;color:var(--text-muted);">
+          <span class="pill pill-purple">Dead hangs decompress spine + add height over time</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="workout-day">
+      <div class="workout-header" onclick="toggleDay(this)">
+        <div class="workout-day-label">
+          <div class="day-badge">WED</div>
+          <div><div class="day-name">Active Recovery + Cardio</div><div class="day-focus">No lifting · mobility + LISS cardio</div></div>
+        </div>
+        <i class="ti ti-chevron-down" style="color:var(--gold);font-size:16px;transition:transform 0.2s;" aria-hidden="true"></i>
+      </div>
+      <div class="workout-content">
+        <div class="exercise-row"><span class="ex-name">30–45 min walk, jog, or swim</span><span class="ex-sets">—</span><span class="ex-reps">Zone 2</span><span class="ex-rest">—</span></div>
+        <div class="exercise-row"><span class="ex-name">Hip flexor stretch (couch stretch)</span><span class="ex-sets">2</span><span class="ex-reps">60 sec/side</span><span class="ex-rest">—</span></div>
+        <div class="exercise-row"><span class="ex-name">Thoracic spine rotations</span><span class="ex-sets">2</span><span class="ex-reps">10/side</span><span class="ex-rest">—</span></div>
+        <div class="exercise-row"><span class="ex-name">90/90 hip mobility stretch</span><span class="ex-sets">2</span><span class="ex-reps">60 sec/side</span><span class="ex-rest">—</span></div>
+        <div class="exercise-row"><span class="ex-name">Band pull-aparts</span><span class="ex-sets">3</span><span class="ex-reps">20</span><span class="ex-rest">—</span></div>
+        <div style="margin-top:0.75rem;font-size:12px;color:var(--text-muted);">
+          <span class="pill pill-green">Prioritize 10k+ steps today</span>
+          <span class="pill pill-blue">Foam roll quads, lats, thoracic</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="workout-day">
+      <div class="workout-header" onclick="toggleDay(this)">
+        <div class="workout-day-label">
+          <div class="day-badge">THU</div>
+          <div><div class="day-name">Legs — Quads, Hamstrings, Glutes, Calves</div><div class="day-focus">Athleticism + lower body mass</div></div>
+        </div>
+        <i class="ti ti-chevron-down" style="color:var(--gold);font-size:16px;transition:transform 0.2s;" aria-hidden="true"></i>
+      </div>
+      <div class="workout-content">
+        <div class="ex-header"><span>Exercise</span><span>Sets</span><span>Reps</span><span>Rest</span></div>
+        <div class="exercise-row"><span class="ex-name">Smith Machine Squat</span><span class="ex-sets">4</span><span class="ex-reps">6–10</span><span class="ex-rest">2–3 min</span></div>
+        <div class="exercise-row"><span class="ex-name">Romanian Deadlift (DB)</span><span class="ex-sets">3</span><span class="ex-reps">10–12</span><span class="ex-rest">90 sec</span></div>
+        <div class="exercise-row"><span class="ex-name">Leg Press Machine</span><span class="ex-sets">3</span><span class="ex-reps">12–15</span><span class="ex-rest">90 sec</span></div>
+        <div class="exercise-row"><span class="ex-name">Leg Curl (Lying)</span><span class="ex-sets">3</span><span class="ex-reps">12–15</span><span class="ex-rest">60 sec</span></div>
+        <div class="exercise-row"><span class="ex-name">Leg Extension</span><span class="ex-sets">3</span><span class="ex-reps">12–15</span><span class="ex-rest">60 sec</span></div>
+        <div class="exercise-row"><span class="ex-name">Walking Lunges (DB)</span><span class="ex-sets">3</span><span class="ex-reps">12/leg</span><span class="ex-rest">60 sec</span></div>
+        <div class="exercise-row"><span class="ex-name">Standing Calf Raise</span><span class="ex-sets">4</span><span class="ex-reps">15–20</span><span class="ex-rest">45 sec</span></div>
+        <div style="margin-top:0.75rem;font-size:12px;color:var(--text-muted);">
+          <span class="pill pill-gold">Legs = biggest testosterone release from training</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="workout-day">
+      <div class="workout-header" onclick="toggleDay(this)">
+        <div class="workout-day-label">
+          <div class="day-badge">FRI</div>
+          <div><div class="day-name">Upper Body — Full Push/Pull Mix</div><div class="day-focus">Shoulder width + arm aesthetics</div></div>
+        </div>
+        <i class="ti ti-chevron-down" style="color:var(--gold);font-size:16px;transition:transform 0.2s;" aria-hidden="true"></i>
+      </div>
+      <div class="workout-content">
+        <div class="ex-header"><span>Exercise</span><span>Sets</span><span>Reps</span><span>Rest</span></div>
+        <div class="exercise-row"><span class="ex-name">Weighted Pull-Up / Assisted Pull-Up</span><span class="ex-sets">4</span><span class="ex-reps">6–10</span><span class="ex-rest">2 min</span></div>
+        <div class="exercise-row"><span class="ex-name">DB Shoulder Press</span><span class="ex-sets">4</span><span class="ex-reps">8–12</span><span class="ex-rest">90 sec</span></div>
+        <div class="exercise-row"><span class="ex-name">Cable Lateral Raise</span><span class="ex-sets">4</span><span class="ex-reps">12–15</span><span class="ex-rest">60 sec</span></div>
+        <div class="exercise-row"><span class="ex-name">Incline DB Curl</span><span class="ex-sets">3</span><span class="ex-reps">10–12</span><span class="ex-rest">90 sec</span></div>
+        <div class="exercise-row"><span class="ex-name">Skull Crusher (EZ bar)</span><span class="ex-sets">3</span><span class="ex-reps">10–12</span><span class="ex-rest">90 sec</span></div>
+        <div class="exercise-row"><span class="ex-name">Cable Crossover (Low-to-High)</span><span class="ex-sets">3</span><span class="ex-reps">12–15</span><span class="ex-rest">60 sec</span></div>
+        <div class="exercise-row"><span class="ex-name">Rear Delt Fly (Machine/Cable)</span><span class="ex-sets">3</span><span class="ex-reps">15</span><span class="ex-rest">60 sec</span></div>
+        <div style="margin-top:0.75rem;font-size:12px;color:var(--text-muted);">
+          <span class="pill pill-blue">Focus: shoulders create the V-taper illusion</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="workout-day">
+      <div class="workout-header" onclick="toggleDay(this)">
+        <div class="workout-day-label">
+          <div class="day-badge">SAT</div>
+          <div><div class="day-name">Athleticism + Core + Cardio</div><div class="day-focus">Explosive training · functional fitness</div></div>
+        </div>
+        <i class="ti ti-chevron-down" style="color:var(--gold);font-size:16px;transition:transform 0.2s;" aria-hidden="true"></i>
+      </div>
+      <div class="workout-content">
+        <div class="ex-header"><span>Exercise</span><span>Sets</span><span>Reps</span><span>Rest</span></div>
+        <div class="exercise-row"><span class="ex-name">Sprint Intervals (outdoor / treadmill)</span><span class="ex-sets">8</span><span class="ex-reps">20 sec on / 40 sec off</span><span class="ex-rest">—</span></div>
+        <div class="exercise-row"><span class="ex-name">Box Jump or Broad Jump</span><span class="ex-sets">4</span><span class="ex-reps">6</span><span class="ex-rest">90 sec</span></div>
+        <div class="exercise-row"><span class="ex-name">Ab Wheel Rollout</span><span class="ex-sets">3</span><span class="ex-reps">10–15</span><span class="ex-rest">60 sec</span></div>
+        <div class="exercise-row"><span class="ex-name">Hanging Leg Raise</span><span class="ex-sets">3</span><span class="ex-reps">12–15</span><span class="ex-rest">60 sec</span></div>
+        <div class="exercise-row"><span class="ex-name">Plank</span><span class="ex-sets">3</span><span class="ex-reps">45–60 sec</span><span class="ex-rest">45 sec</span></div>
+        <div class="exercise-row"><span class="ex-name">Jump Rope</span><span class="ex-sets">3</span><span class="ex-reps">2 min</span><span class="ex-rest">60 sec</span></div>
+        <div style="margin-top:0.75rem;font-size:12px;color:var(--text-muted);">
+          <span class="pill pill-green">Athleticism is a looksmax multiplier — don't skip</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="workout-day">
+      <div class="workout-header" onclick="toggleDay(this)">
+        <div class="workout-day-label">
+          <div class="day-badge">SUN</div>
+          <div><div class="day-name">Full Rest Day</div><div class="day-focus">Recovery is when you grow</div></div>
+        </div>
+        <i class="ti ti-chevron-down" style="color:var(--gold);font-size:16px;transition:transform 0.2s;" aria-hidden="true"></i>
+      </div>
+      <div class="workout-content">
+        <div class="exercise-row"><span class="ex-name">Walk outside (non-negotiable)</span><span class="ex-sets">—</span><span class="ex-reps">30–60 min</span><span class="ex-rest">—</span></div>
+        <div class="exercise-row"><span class="ex-name">Full body stretch (YouTube routine)</span><span class="ex-sets">—</span><span class="ex-reps">15–20 min</span><span class="ex-rest">—</span></div>
+        <div class="exercise-row"><span class="ex-name">Meal prep for the week</span><span class="ex-sets">—</span><span class="ex-reps">2 hr</span><span class="ex-rest">—</span></div>
+        <div class="exercise-row"><span class="ex-name">Weekly self-review (progress photos)</span><span class="ex-sets">—</span><span class="ex-reps">10 min</span><span class="ex-rest">—</span></div>
+        <div style="margin-top:0.75rem;font-size:12px;color:var(--text-muted);">
+          <span class="pill pill-red">No gym. Real recovery includes full rest.</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="card" style="margin-top:1.5rem;">
+    <div class="card-title"><i class="ti ti-trending-up" aria-hidden="true"></i> Progressive Overload Protocol</div>
+    <div class="tab-intro" style="margin-bottom:1rem;">
+      Progressive overload is the #1 driver of muscle growth. If you're not getting stronger week to week, you're not growing. Track every session.
+    </div>
+    <div class="info-row"><span class="info-label">Primary method</span><span class="info-value">Add weight when you hit the TOP of rep range for all sets</span></div>
+    <div class="info-row"><span class="info-label">Weight increases</span><span class="info-value">2.5–5 lbs per session for upper body; 5–10 lbs for legs</span></div>
+    <div class="info-row"><span class="info-label">Deload</span><span class="info-value">Every 4 weeks — reduce weight 20%, focus on form</span></div>
+    <div class="info-row"><span class="info-label">Track method</span><span class="info-value">Notes app or notebook — write weight + reps every set</span></div>
+    <div class="info-row"><span class="info-label">If plateaued</span><span class="info-value">Add a rep or slow down the eccentric (3-second lowering)</span></div>
+    <div class="info-row"><span class="info-label">Step count target</span><span class="info-value">10,000+ daily (use phone pedometer or cheap tracker)</span></div>
+  </div>
+</div>
+
+<!-- NUTRITION TAB -->
+<div class="tab" id="tab-nutrition">
+  <div class="tab-intro">
+    At 122 lbs wanting to reach 140 lbs, you need a <strong>lean bulk: +200 to +350 calories above maintenance</strong>. Eat too much and you'll add fat. Eat too little and you stall. Hit your protein — everything else follows.
+  </div>
+
+  <div class="section-title">Macro Targets</div>
+  <div class="section-sub">Daily targets for lean bulk at your stats</div>
+
+  <div class="grid-3" style="margin-bottom:1.5rem;">
+    <div class="nutrition-macro" style="border-color:rgba(82,201,122,0.3);">
+      <div class="macro-num" style="color:var(--green);">160<span class="macro-unit">g</span></div>
+      <div class="macro-label">Protein</div>
+      <div style="font-size:11px;color:var(--text-dim);margin-top:4px;">~1.3× bodyweight</div>
+    </div>
+    <div class="nutrition-macro" style="border-color:rgba(201,168,76,0.3);">
+      <div class="macro-num" style="color:var(--gold);">250<span class="macro-unit">g</span></div>
+      <div class="macro-label">Carbs</div>
+      <div style="font-size:11px;color:var(--text-dim);margin-top:4px;">Energy + recovery</div>
+    </div>
+    <div class="nutrition-macro" style="border-color:rgba(82,153,224,0.3);">
+      <div class="macro-num" style="color:var(--blue);">65<span class="macro-unit">g</span></div>
+      <div class="macro-label">Fats</div>
+      <div style="font-size:11px;color:var(--text-dim);margin-top:4px;">Hormones + skin</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-calculator" aria-hidden="true"></i> Calorie Math</div>
+    <div class="info-row"><span class="info-label">Estimated TDEE (maintenance)</span><span class="info-value">~2,400–2,600 cal/day</span></div>
+    <div class="info-row"><span class="info-label">Lean bulk target</span><span class="info-value">2,700–2,900 cal/day</span></div>
+    <div class="info-row"><span class="info-label">Expected weight gain rate</span><span class="info-value">0.5–1 lb/week</span></div>
+    <div class="info-row"><span class="info-label">Expected gain over 13 weeks</span><span class="info-value">6–13 lbs (realistic, lean)</span></div>
+    <div class="info-row"><span class="info-label">Track calories?</span><span class="info-value">Yes — use Cronometer (free, accurate)</span></div>
+  </div>
+
+  <div class="section-title" style="margin-top:1.5rem;">Meal Plan</div>
+  <div class="section-sub">High protein, whole foods, structured eating</div>
+
+  <div class="meal-card">
+    <div class="meal-name">Breakfast (Pre-Workout) · 7:00 AM</div>
+    <div class="meal-macros">~650 cal · 45g protein · 70g carbs · 18g fat</div>
+    <ul class="meal-items">
+      <li>4 whole eggs scrambled in olive oil</li>
+      <li>2 slices whole grain toast</li>
+      <li>1 cup Greek yogurt (plain, 2%) with 1 tbsp honey</li>
+      <li>1 banana</li>
+    </ul>
+  </div>
+
+  <div class="meal-card">
+    <div class="meal-name">Post-Workout Shake · 9:45 AM</div>
+    <div class="meal-macros">~400 cal · 40g protein · 50g carbs · 5g fat</div>
+    <ul class="meal-items">
+      <li>1 scoop whey protein (unflavored or vanilla)</li>
+      <li>1 banana</li>
+      <li>1 cup milk or oat milk</li>
+      <li>Optional: 1 tbsp peanut butter</li>
+    </ul>
+  </div>
+
+  <div class="meal-card">
+    <div class="meal-name">Lunch · 10:30 AM</div>
+    <div class="meal-macros">~750 cal · 50g protein · 80g carbs · 20g fat</div>
+    <ul class="meal-items">
+      <li>6 oz grilled chicken breast or ground beef</li>
+      <li>1.5 cups white rice or pasta</li>
+      <li>Large salad with olive oil dressing</li>
+      <li>½ avocado</li>
+    </ul>
+  </div>
+
+  <div class="meal-card">
+    <div class="meal-name">Midday Snack · 2:00 PM</div>
+    <div class="meal-macros">~300 cal · 25g protein · 20g carbs · 10g fat</div>
+    <ul class="meal-items">
+      <li>Cottage cheese (1 cup) + mixed berries</li>
+      <li>OR: String cheese × 2 + apple</li>
+      <li>OR: Tuna packet + rice crackers</li>
+    </ul>
+  </div>
+
+  <div class="meal-card">
+    <div class="meal-name">Dinner · 5:00 PM</div>
+    <div class="meal-macros">~700 cal · 45g protein · 60g carbs · 25g fat</div>
+    <ul class="meal-items">
+      <li>6–8 oz salmon, steak, or chicken thighs</li>
+      <li>1 cup sweet potato or rice</li>
+      <li>Roasted broccoli / asparagus / zucchini</li>
+      <li>Olive oil or butter for cooking</li>
+    </ul>
+  </div>
+
+  <div class="meal-card">
+    <div class="meal-name">Evening Snack · 8:00 PM (if still short on protein)</div>
+    <div class="meal-macros">~200 cal · 25g protein</div>
+    <ul class="meal-items">
+      <li>1 cup cottage cheese (casein protein — digests slowly overnight)</li>
+      <li>OR: 1 cup Greek yogurt</li>
+    </ul>
+  </div>
+
+  <div class="card" style="margin-top:1rem;">
+    <div class="card-title"><i class="ti ti-shopping-cart" aria-hidden="true"></i> Weekly Grocery List</div>
+    <div class="grid-2">
+      <div>
+        <div style="font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;font-weight:600;">Proteins</div>
+        <div style="font-size:12px;color:var(--text-muted);line-height:2;">
+          Chicken breast (3 lbs)<br>
+          Ground beef 90% lean (2 lbs)<br>
+          Canned tuna (6 cans)<br>
+          Eggs (2 dozen)<br>
+          Whey protein powder<br>
+          Greek yogurt (large tub)<br>
+          Cottage cheese (2 containers)<br>
+          Salmon fillets (1–2 lbs)
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;font-weight:600;">Carbs + Produce</div>
+        <div style="font-size:12px;color:var(--text-muted);line-height:2;">
+          White rice (5 lb bag)<br>
+          Oats (large container)<br>
+          Bananas (bunch)<br>
+          Sweet potatoes (bag)<br>
+          Broccoli, spinach, zucchini<br>
+          Mixed berries (frozen OK)<br>
+          Whole grain bread<br>
+          Apples + oranges
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:1rem;">
+      <div style="font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;font-weight:600;">Fats + Other</div>
+      <div style="font-size:12px;color:var(--text-muted);">Olive oil, avocados, almonds, peanut butter, milk/oat milk, sea salt, cooking spray</div>
+    </div>
+  </div>
+</div>
+
+<!-- APPEARANCE TAB -->
+<div class="tab" id="tab-skincare">
+  <div class="tab-intro">
+    You already have a solid skincare stack. The goal is consistent execution and learning what each product does. At 15, your skin's primary enemies are <strong>sun damage, acne, dehydration, and inconsistency</strong>. Fix those and you're already in the top 20%.
+  </div>
+
+  <div class="section-title">AM Skincare Routine</div>
+  <div class="section-sub">Every single morning, no exceptions</div>
+
+  <div class="card">
+    <div class="skincare-step">
+      <div class="step-num">1</div>
+      <div class="step-info">
+        <div class="step-product">Cleanser</div>
+        <div class="step-how">Wet face with lukewarm water. Apply cleanser, massage 60 seconds, rinse. Pat dry with clean towel — don't rub. Removes overnight oil/bacteria buildup.</div>
+      </div>
+    </div>
+    <div class="skincare-step">
+      <div class="step-num">2</div>
+      <div class="step-info">
+        <div class="step-product">The Ordinary Niacinamide 10%</div>
+        <div class="step-how">Apply 3–4 drops to face while still slightly damp. Niacinamide minimizes pores, reduces redness, and controls sebum — crucial for teenage skin. Wait 60 seconds to absorb.</div>
+      </div>
+    </div>
+    <div class="skincare-step">
+      <div class="step-num">3</div>
+      <div class="step-info">
+        <div class="step-product">COSRX 6-Peptide Skin Booster</div>
+        <div class="step-how">Apply 2–3 drops, press into skin (don't rub). Peptides stimulate collagen. At 15 this is preventative — you're building skin quality now. Wait 30 seconds.</div>
+      </div>
+    </div>
+    <div class="skincare-step">
+      <div class="step-num">4</div>
+      <div class="step-info">
+        <div class="step-product">Moisturizer</div>
+        <div class="step-how">Apply pea-sized amount. Even oily skin needs moisture — skipping this triggers more oil production. Massage upward and outward.</div>
+      </div>
+    </div>
+    <div class="skincare-step">
+      <div class="step-num">5</div>
+      <div class="step-info">
+        <div class="step-product">SPF 50 (LAST STEP — most important)</div>
+        <div class="step-how">Apply generously. This is the #1 looksmax product — UV damage is the primary driver of aging, dark spots, and uneven skin tone. Reapply every 2 hours outdoors. Non-negotiable.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:1.5rem;">PM Skincare Routine</div>
+  <div class="section-sub">Nighttime is when skin repairs — don't skip this</div>
+
+  <div class="card">
+    <div class="skincare-step">
+      <div class="step-num">1</div>
+      <div class="step-info">
+        <div class="step-product">Cleanser (if SPF applied) — double cleanse</div>
+        <div class="step-how">First pass: cleansing balm or oil (Cetaphil micellar works) to remove SPF. Second pass: regular cleanser. SPF doesn't fully come off with one cleanse — this matters.</div>
+      </div>
+    </div>
+    <div class="skincare-step">
+      <div class="step-num">2</div>
+      <div class="step-info">
+        <div class="step-product">Niacinamide 10%</div>
+        <div class="step-how">Same as AM. PM use of niacinamide lets it work overnight. Targets any hyperpigmentation or active breakouts.</div>
+      </div>
+    </div>
+    <div class="skincare-step">
+      <div class="step-num">3</div>
+      <div class="step-info">
+        <div class="step-product">COSRX Peptide Booster</div>
+        <div class="step-how">Apply same as AM — peptides are most effective overnight when skin is in repair mode.</div>
+      </div>
+    </div>
+    <div class="skincare-step">
+      <div class="step-num">4</div>
+      <div class="step-info">
+        <div class="step-product">Moisturizer (heavier application)</div>
+        <div class="step-how">Use a slightly more generous amount at night. Consider adding a face oil (squalane, rosehip) over moisturizer once a week for deep hydration.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:1.5rem;">Hair Routine</div>
+  <div class="section-sub">Daily styling with Forte Sea Salt Spray + Chrome Clay</div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-cut" aria-hidden="true"></i> Washing Schedule</div>
+    <div class="info-row"><span class="info-label">Wash frequency</span><span class="info-value">Every 2–3 days (daily washing strips natural oils)</span></div>
+    <div class="info-row"><span class="info-label">Shampoo type</span><span class="info-value">Scalp-focused, sulfate-free (e.g. JASON, Pura D'Or)</span></div>
+    <div class="info-row"><span class="info-label">Conditioner</span><span class="info-value">Mid-lengths to ends only, never scalp</span></div>
+    <div class="info-row"><span class="info-label">Cold rinse</span><span class="info-value">Finish shower with 30 sec cold water on hair — closes cuticles, adds shine</span></div>
+    <div class="info-row"><span class="info-label">Towel drying</span><span class="info-value">Scrunch, don't rub — prevents frizz and breakage</span></div>
+  </div>
+
+  <div class="card" style="margin-top:0.75rem;">
+    <div class="card-title"><i class="ti ti-wind" aria-hidden="true"></i> Styling Protocol (Forte Sea Salt Spray + Chrome Clay)</div>
+    <div class="time-block" style="margin-bottom:0.75rem;">
+      <div class="time-tag" style="min-width:60px;">Step 1</div>
+      <div class="time-content"><strong>Towel dry to 70% dry.</strong> Hair should be damp, not dripping. This is the styling window — too wet = product diluted, too dry = can't mold.</div>
+    </div>
+    <div class="time-block" style="margin-bottom:0.75rem;">
+      <div class="time-tag" style="min-width:60px;">Step 2</div>
+      <div class="time-content"><strong>Apply Forte Sea Salt Spray.</strong> 6–8 pumps, distributed from roots to mid. Scrunch hair to activate texture and volume. For forward-swept styles, work spray in the direction of the style.</div>
+    </div>
+    <div class="time-block" style="margin-bottom:0.75rem;">
+      <div class="time-tag" style="min-width:60px;">Step 3</div>
+      <div class="time-content"><strong>Blow dry 80% of the way.</strong> Use medium heat + diffuser or concentrator nozzle. Direct airflow in the direction of your style. This sets the shape from the sea salt spray.</div>
+    </div>
+    <div class="time-block" style="margin-bottom:0.75rem;">
+      <div class="time-tag" style="min-width:60px;">Step 4</div>
+      <div class="time-content"><strong>Apply Chrome Clay.</strong> Take a small amount (pencil-eraser size), warm between palms until it almost disappears, then work through hair. Focus on surface texture and definition. More product = shinier/heavier. Less = matte/textured.</div>
+    </div>
+    <div class="time-block">
+      <div class="time-tag" style="min-width:60px;">Step 5</div>
+      <div class="time-content"><strong>Final shaping.</strong> Use fingers or a comb to define your part or push the shape into place. Chrome Clay allows reworking — add a tiny bit more if needed. Do NOT restyle with wet hands after.</div>
+    </div>
+    <hr class="divider">
+    <div style="font-size:12px;color:var(--text-muted);">
+      <span class="pill pill-gold">Get a haircut every 4–6 weeks</span>
+      <span class="pill pill-blue">Tell barber: "textured, clean taper fade"</span>
+      <span class="pill pill-green">Trim nose hair + eyebrows monthly</span>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:0.75rem;">
+    <div class="card-title"><i class="ti ti-eye" aria-hidden="true"></i> Grooming Checklist</div>
+    <div class="info-row"><span class="info-label">Teeth</span><span class="info-value">Brush 2× daily + floss nightly. Whitestrips 1× / 2 weeks.</span></div>
+    <div class="info-row"><span class="info-label">Nails</span><span class="info-value">Trim every 1.5 weeks. Clean under nails daily.</span></div>
+    <div class="info-row"><span class="info-label">Eyebrows</span><span class="info-value">Do NOT over-pluck. Clean up stray hairs above bridge + unibrow only.</span></div>
+    <div class="info-row"><span class="info-label">Deodorant</span><span class="info-value">Apply every morning. Consider LUME for all-day odor control.</span></div>
+    <div class="info-row"><span class="info-label">Cologne / fragrance</span><span class="info-value">1–2 sprays on neck/chest. Start with Dior Sauvage EDT or Le Male (universally liked).</span></div>
+    <div class="info-row"><span class="info-label">Lips</span><span class="info-value">Chapstick with SPF daily. Exfoliate lips 1× / week (toothbrush + Vaseline).</span></div>
+    <div class="info-row"><span class="info-label">Body wash</span><span class="info-value">Use a loofah. Exfoliate body 2× / week. Moisturize after shower.</span></div>
+  </div>
+</div>
+
+<!-- SLEEP TAB -->
+<div class="tab" id="tab-sleep">
+  <div class="tab-intro">
+    Sleep is when you <strong>actually grow muscle</strong>. 80% of GH (growth hormone) is released during deep sleep. At 15 you're also still in puberty — poor sleep literally stunts development. 8.5 hours is the target, not a suggestion.
+  </div>
+
+  <div class="section-title">Sleep Protocol</div>
+  <div class="section-sub">Optimize every variable in your control</div>
+
+  <div class="grid-2" style="margin-bottom:1.25rem;">
+    <div class="stat-card"><div class="stat-num">10PM</div><div class="stat-label">Lights Out</div></div>
+    <div class="stat-card"><div class="stat-num">6:30AM</div><div class="stat-label">Wake Up</div></div>
+    <div class="stat-card"><div class="stat-num">8.5</div><div class="stat-label">Hours Target</div></div>
+    <div class="stat-card"><div class="stat-num">65–68°</div><div class="stat-label">Room Temp (°F)</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-moon" aria-hidden="true"></i> Sleep Environment</div>
+    <div class="info-row"><span class="info-label">Light</span><span class="info-value">Blackout curtains or sleep mask — complete darkness</span></div>
+    <div class="info-row"><span class="info-label">Sound</span><span class="info-value">White noise app or fan (blocks outside noise)</span></div>
+    <div class="info-row"><span class="info-label">Temperature</span><span class="info-value">Cool room (65–68°F) is optimal for deep sleep</span></div>
+    <div class="info-row"><span class="info-label">Phone</span><span class="info-value">Out of arm's reach — charge in a different corner</span></div>
+    <div class="info-row"><span class="info-label">Pillow position</span><span class="info-value">Sleep on your back or side — never stomach (wrecks posture + face)</span></div>
+    <div class="info-row"><span class="info-label">Silk pillowcase</span><span class="info-value">Reduces hair breakage + face creasing overnight ($15–25)</span></div>
+  </div>
+
+  <div class="card" style="margin-top:0.75rem;">
+    <div class="card-title"><i class="ti ti-clock" aria-hidden="true"></i> Wind-Down Protocol (9:00 PM)</div>
+    <div class="time-block">
+      <div class="time-tag">9:00 PM</div>
+      <div class="time-content">Dim all lights. Stop eating. Switch phone to grayscale + night mode.</div>
+    </div>
+    <div class="time-block">
+      <div class="time-tag">9:15 PM</div>
+      <div class="time-content">Shower (warm, not hot). Night skincare routine.</div>
+    </div>
+    <div class="time-block">
+      <div class="time-tag">9:35 PM</div>
+      <div class="time-content">Phone face-down / in another room. Read (physical book), listen to calm music, or do light stretching. No screens.</div>
+    </div>
+    <div class="time-block">
+      <div class="time-tag">10:00 PM</div>
+      <div class="time-content">Lights out. Eyes closed. If mind is racing: box breathing (4 sec in, 4 hold, 4 out, 4 hold).</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:0.75rem;">
+    <div class="card-title"><i class="ti ti-alert-triangle" aria-hidden="true"></i> Sleep Killers — Avoid These</div>
+    <div class="info-row"><span class="info-label">Caffeine after 2 PM</span><span class="info-value">Half-life is 5–7 hours — kills deep sleep quality</span></div>
+    <div class="info-row"><span class="info-label">Blue light within 1 hour of bed</span><span class="info-value">Suppresses melatonin by up to 50%</span></div>
+    <div class="info-row"><span class="info-label">Inconsistent bedtime</span><span class="info-value">Circadian rhythm needs same time 7 days/week</span></div>
+    <div class="info-row"><span class="info-label">Heavy meals within 2 hours of bed</span><span class="info-value">Disrupts sleep stages</span></div>
+    <div class="info-row"><span class="info-label">Sleeping in on weekends</span><span class="info-value">Social jetlag kills weekday energy — max 1 hour variance</span></div>
+  </div>
+
+  <div class="card" style="margin-top:0.75rem;">
+    <div class="card-title"><i class="ti ti-sun" aria-hidden="true"></i> Sunlight Protocol for Better Sleep</div>
+    <div class="tab-intro" style="margin-bottom:0;">
+      Morning sunlight within 30 min of waking is one of the most powerful sleep quality tools. It sets your circadian clock and boosts daytime cortisol (good) so melatonin rises naturally at night. <strong>10 min outside every morning = better sleep every night.</strong>
+    </div>
+  </div>
+</div>
+
+<!-- POSTURE TAB -->
+<div class="tab" id="tab-posture">
+  <div class="tab-intro">
+    Good posture can make you look 10–15 lbs more muscular and add perceived height. At 5'9" you have great height — don't waste it slouching. Posture is the fastest free looksmax. <strong>Dead hangs and face pulls are the foundation.</strong>
+  </div>
+
+  <div class="section-title">Daily Posture Routine</div>
+  <div class="section-sub">10 minutes every morning — non-negotiable</div>
+
+  <div class="card">
+    <div class="posture-item">
+      <div class="posture-name">Dead Hang — 3 × 30–60 sec</div>
+      <div class="posture-desc">Hang from pull-up bar with full grip. Decompresses spine, stretches lats, improves shoulder mobility. One of the best posture exercises in existence. Work up to 3×60 sec by week 4.</div>
+    </div>
+    <div class="posture-item">
+      <div class="posture-name">Wall Angels — 3 × 10 reps</div>
+      <div class="posture-desc">Stand against wall, arms in goalpost position, slide arms overhead keeping full contact with wall. Fixes forward shoulder rounding. Go slow, feel the burn.</div>
+    </div>
+    <div class="posture-item">
+      <div class="posture-name">Chin Tucks — 3 × 15 reps</div>
+      <div class="posture-desc">Draw chin straight back without tilting head (double chin position). Fixes "tech neck" / forward head posture. Do this while sitting at any screen too.</div>
+    </div>
+    <div class="posture-item">
+      <div class="posture-name">Couch Stretch — 2 × 60 sec/side</div>
+      <div class="posture-desc">Kneel with one foot elevated on couch behind you, squeeze glute of front leg. Opens tight hip flexors from sitting. Critical for upright walking posture.</div>
+    </div>
+    <div class="posture-item">
+      <div class="posture-name">Thoracic Extension (foam roller) — 2 min</div>
+      <div class="posture-desc">Place foam roller horizontally under mid-back. Let thoracic spine extend over it slowly. Fixes rounded upper back. If no roller, use a rolled-up towel.</div>
+    </div>
+    <div class="posture-item">
+      <div class="posture-name">Shoulder Blade Squeeze — 3 × 10 sec holds</div>
+      <div class="posture-desc">Sit or stand, pull shoulder blades together and down. Hold 10 sec. Trains the postural muscles to hold the correct position passively over time.</div>
+    </div>
+    <div class="posture-item">
+      <div class="posture-name">Face Pulls (gym) — 4 × 15–20 every session</div>
+      <div class="posture-desc">Pull cable to face with rope attachment, elbows high. Directly trains the muscles that pull shoulders back. Do this religiously — it's your #1 gym posture exercise.</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:0.75rem;">
+    <div class="card-title"><i class="ti ti-user" aria-hidden="true"></i> Walking & Sitting Posture Cues</div>
+    <div class="info-row"><span class="info-label">Walking</span><span class="info-value">Head up, chin parallel to ground, shoulders back and DOWN (not raised), arms swing naturally, land midfoot</span></div>
+    <div class="info-row"><span class="info-label">Sitting</span><span class="info-value">Feet flat on floor, lower back supported, screen at eye level, no forward head</span></div>
+    <div class="info-row"><span class="info-label">Phone use</span><span class="info-value">Raise phone to eye level — every degree you look down adds load to spine</span></div>
+    <div class="info-row"><span class="info-label">Cue to use</span><span class="info-value">"Tall spine, proud chest" — repeat this whenever you catch yourself slouching</span></div>
+    <div class="info-row"><span class="info-label">Check yourself</span><span class="info-value">Every time you enter a room, glass door, or store: check reflection, correct posture</span></div>
+  </div>
+</div>
+
+<!-- CONFIDENCE TAB -->
+<div class="tab" id="tab-confidence">
+  <div class="tab-intro">
+    Confidence is built through evidence — through doing hard things and surviving. Each week you have a challenge. These are designed to create genuine confidence, not forced positivity. Social fear shrinks when you walk through it.
+  </div>
+
+  <div class="section-title">Weekly Confidence Challenges</div>
+  <div class="section-sub">12 weeks, escalating difficulty</div>
+
+  <div class="confidence-card"><div class="conf-week-badge">WK 1</div><div class="conf-content"><div class="conf-title">Make eye contact with strangers</div><div class="conf-desc">For one full week, hold eye contact with anyone you pass until they look away first. Builds the baseline. You'll notice you've been avoiding people's eyes.</div></div></div>
+  <div class="confidence-card"><div class="conf-week-badge">WK 2</div><div class="conf-content"><div class="conf-title">Talk to one new person per day</div><div class="conf-desc">Anyone — cashier, neighbor, someone waiting in line. Just small talk. "Hey, how's it going?" and actually listen to the answer. Low stakes, high repetition.</div></div></div>
+  <div class="confidence-card"><div class="conf-week-badge">WK 3</div><div class="conf-content"><div class="conf-title">Give one genuine compliment per day</div><div class="conf-desc">Not sycophantic — specific. "That's a clean fit" or "That's a solid playlist choice." Complimenting others without expectation is a sign of confidence, not weakness.</div></div></div>
+  <div class="confidence-card"><div class="conf-week-badge">WK 4</div><div class="conf-content"><div class="conf-title">Do something alone in public</div><div class="conf-desc">Go to a restaurant alone, see a movie solo, go to the mall alone. Being comfortable alone in public is elite-tier confidence. Most people can't do it.</div></div></div>
+  <div class="confidence-card"><div class="conf-week-badge">WK 5</div><div class="conf-content"><div class="conf-title">Initiate plans with someone new</div><div class="conf-desc">Text or ask someone you're not close with to hang out. "Hey, we should play ball sometime" counts. Accept the risk of rejection — it's not that deep.</div></div></div>
+  <div class="confidence-card"><div class="conf-week-badge">WK 6</div><div class="conf-content"><div class="conf-title">Voice your opinion in a group</div><div class="conf-desc">When you're in a group conversation, say your actual opinion — even if it differs from the majority. Practice not needing external validation for your views.</div></div></div>
+  <div class="confidence-card"><div class="conf-week-badge">WK 7</div><div class="conf-content"><div class="conf-title">Introduce yourself first to everyone</div><div class="conf-desc">In any new social situation this week, you speak first. Extend your hand, say your name. Whoever leads the introduction sets the social frame.</div></div></div>
+  <div class="confidence-card"><div class="conf-week-badge">WK 8</div><div class="conf-content"><div class="conf-title">Stop over-explaining / over-justifying</div><div class="conf-desc">When you say no or make a decision, say it once without a paragraph of justification. "I can't make it" — full stop. Confident people don't over-explain.</div></div></div>
+  <div class="confidence-card"><div class="conf-week-badge">WK 9</div><div class="conf-content"><div class="conf-title">Approach and talk to peers you admire</div><div class="conf-desc">Identify someone in your social world who you consider high status. Start a real conversation — not to impress, but to genuinely connect. See them as equals.</div></div></div>
+  <div class="confidence-card"><div class="conf-week-badge">WK 10</div><div class="conf-content"><div class="conf-title">Body language only — no words</div><div class="conf-desc">This week, focus entirely on your physical presence. Slow down your movements, take up space, don't fidget, don't break eye contact first. People read body language constantly.</div></div></div>
+  <div class="confidence-card"><div class="conf-week-badge">WK 11</div><div class="conf-content"><div class="conf-title">Lead something</div><div class="conf-desc">Organize an activity, suggest a spot to hang, take charge of a group decision. Leadership is practiced, not born. Just start doing it.</div></div></div>
+  <div class="confidence-card"><div class="conf-week-badge">WK 12</div><div class="conf-content"><div class="conf-title">Show up to first day of school as the version of yourself you've been building</div><div class="conf-desc">You've done the work. Walk in with the posture, the fit, the grooming, the energy. Quiet confidence — not arrogance, just the feeling of knowing what you've done.</div></div></div>
+</div>
+
+<!-- TIMELINE TAB -->
+<div class="tab" id="tab-timeline">
+  <div class="tab-intro">
+    Realistic expectations prevent you from quitting. The changes compound. Week 4 you'll think it's not working. Week 8 you'll see it. Week 12 others will see it. <strong>Trust the process — the math works if you do.</strong>
+  </div>
+
+  <div class="section-title">Transformation Timeline</div>
+  <div class="section-sub">What to realistically expect at 30, 60, and 90 days</div>
+
+  <div class="timeline-bar"></div>
+
+  <div class="card">
+    <div class="milestone">
+      <div class="milestone-dot">30</div>
+      <div>
+        <div class="milestone-day">Day 30 — The Foundation</div>
+        <ul class="milestone-items">
+          <li>Body weight: +3–5 lbs (mix of muscle + glycogen + water retention)</li>
+          <li>Strength noticeably up on all major lifts (+10–20% from week 1)</li>
+          <li>Skin significantly clearer and more even — niacinamide takes 4 weeks minimum</li>
+          <li>Sleep quality improved — falling asleep faster, waking more rested</li>
+          <li>Posture visibly better to anyone who knows you</li>
+          <li>Hair looks consistently styled — you've found your routine</li>
+          <li>Energy levels notably higher through the day</li>
+          <li>People in your life may notice something is different — can't pinpoint what</li>
+        </ul>
+      </div>
+    </div>
+    <div class="milestone">
+      <div class="milestone-dot">60</div>
+      <div>
+        <div class="milestone-day">Day 60 — The Visible Change</div>
+        <ul class="milestone-items">
+          <li>Body weight: +7–10 lbs (lean muscle + bulk)</li>
+          <li>Shoulders and chest noticeably wider in shirts</li>
+          <li>Arms have visible size increase — shirts fit differently</li>
+          <li>Face more defined — lower body fat % shows in face first</li>
+          <li>Skin: pores smaller, texture smoother, complexion more even</li>
+          <li>Confidence challenges have rewired social instincts — you initiate more</li>
+          <li>Sleep cycle locked — feeling rested consistently</li>
+          <li>Step toward 140 lbs is realistic by day 90 if you stay consistent</li>
+          <li>V-taper starts to emerge (wider shoulders, narrower waist illusion)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="milestone">
+      <div class="milestone-dot">90</div>
+      <div>
+        <div class="milestone-day">Day 90 — First Day of 10th Grade</div>
+        <ul class="milestone-items">
+          <li>Body weight: +13–18 lbs of lean mass (on track for 140 lbs)</li>
+          <li>Gym lifts drastically improved — bench, squat, row all up 30–50%</li>
+          <li>Physical appearance visually transformed — clothes fit like a different person</li>
+          <li>Skin: smoothest and clearest it's ever been, UV protection has prevented damage</li>
+          <li>Hair: confident daily style, perfect product knowledge</li>
+          <li>Grooming: automatic, daily, effortless</li>
+          <li>Posture: upright default, requires no conscious effort</li>
+          <li>Social confidence: initiate conversations, hold frames, calm under pressure</li>
+          <li>Energy: morning alarm goes off, you're ready — sleep protocol is locked</li>
+          <li>Habits: all of this is now automatic — carries into school year with no friction</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:0.75rem;">
+    <div class="card-title"><i class="ti ti-camera" aria-hidden="true"></i> Progress Tracking</div>
+    <div class="info-row"><span class="info-label">Photos</span><span class="info-value">Every Sunday morning, same lighting, same location, same time</span></div>
+    <div class="info-row"><span class="info-label">Angles</span><span class="info-value">Front, side, back — flexed and relaxed</span></div>
+    <div class="info-row"><span class="info-label">Weight</span><span class="info-value">Every Sunday morning, after bathroom, before eating</span></div>
+    <div class="info-row"><span class="info-label">Lift tracker</span><span class="info-value">Notes app — every lift, every set, every session</span></div>
+    <div class="info-row"><span class="info-label">Skin log</span><span class="info-value">Monthly face photos in same lighting to track improvement</span></div>
+    <div style="margin-top:0.75rem;font-size:12px;color:var(--red);">Do not compare day 30 photos to day 1 and quit. Compare week 12 to week 1. The transformation is real but slow at first, then sudden.</div>
+  </div>
+</div>
+
+<!-- TRACKER TAB -->
+<div class="tab" id="tab-tracker">
+  <div class="tab-intro">
+    Click each day to mark a habit complete. Your streak resets if you miss — that's the point. <strong>Don't break the chain.</strong>
+  </div>
+
+  <div class="section-title">Habit Tracker</div>
+  <div class="section-sub">Current week — click to toggle</div>
+
+  <div id="habitTracker"></div>
+
+  <div class="card" style="margin-top:1.5rem;">
+    <div class="card-title"><i class="ti ti-list-check" aria-hidden="true"></i> Daily Non-Negotiables</div>
+    <div id="dailyChecklist"></div>
+  </div>
+</div>
+
+<!-- BACK TO SCHOOL TAB -->
+<div class="tab" id="tab-checklist">
+  <div class="tab-intro">
+    The week before September 1st, go through this list. Your preparation determines your first impression — and first impressions in a new grade are sticky.
+  </div>
+
+  <div class="section-title">Back-to-School Prep</div>
+  <div class="section-sub">Complete in the week before September 1st</div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-scissors" aria-hidden="true"></i> Grooming</div>
+    <div class="back-item"><div class="back-cat">Haircut</div><div class="back-desc">Get a fresh cut 5–7 days before school (not the day before — let it settle). Brief your barber: clean taper, textured on top.<span class="note">Show reference photo</span></div></div>
+    <div class="back-item"><div class="back-cat">Skin</div><div class="back-desc">Stick to full skincare protocol through week before. Do not try any new products — risk of breakout.<span class="note">Known routine only</span></div></div>
+    <div class="back-item"><div class="back-cat">Nails</div><div class="back-desc">Trim and clean nails the night before school.</div></div>
+    <div class="back-item"><div class="back-cat">Teeth</div><div class="back-desc">Final whitening strip run 2 weeks before school. Night before: brush, floss, mouthwash.</div></div>
+    <div class="back-item"><div class="back-cat">Fragrance</div><div class="back-desc">Test your chosen cologne on skin a week before to confirm you like how it wears.<span class="note">1–2 sprays max on day 1</span></div></div>
+  </div>
+
+  <div class="card" style="margin-top:0.75rem;">
+    <div class="card-title"><i class="ti ti-shirt" aria-hidden="true"></i> Wardrobe</div>
+    <div class="back-item"><div class="back-cat">Audit</div><div class="back-desc">Go through your wardrobe, remove anything worn-out, ill-fitting, or that you'd be embarrassed to be seen in.</div></div>
+    <div class="back-item"><div class="back-cat">Fit</div><div class="back-desc">Clothes should fit your new body. If shirts are too big (you've gained muscle), replace or have them tailored. Slim fit, not tight.<span class="note">Check shoulders, chest, sleeves</span></div></div>
+    <div class="back-item"><div class="back-cat">Essentials</div><div class="back-desc">Have at minimum: 2 clean pairs of joggers/chinos, 3 fitted tees, 1 crewneck or hoodie, clean sneakers.<span class="note">Simple + clean beats flashy + cheap</span></div></div>
+    <div class="back-item"><div class="back-cat">Shoes</div><div class="back-desc">Clean your sneakers. Use a crep protect spray. Dirty shoes kill an otherwise good fit.</div></div>
+    <div class="back-item"><div class="back-cat">Day 1 fit</div><div class="back-desc">Lay out your first-day outfit the night before. Don't leave it to the morning rush.</div></div>
+  </div>
+
+  <div class="card" style="margin-top:0.75rem;">
+    <div class="card-title"><i class="ti ti-moon" aria-hidden="true"></i> Sleep Schedule Reset</div>
+    <div class="back-item"><div class="back-cat">2 weeks out</div><div class="back-desc">If summer schedule drifted at all, pull bedtime back by 15 min every 2 nights until you're at 10 PM sleep / 6:30 AM wake.</div></div>
+    <div class="back-item"><div class="back-cat">Night before</div><div class="back-desc">Absolute 10 PM bedtime. No exceptions. Your energy on day 1 = your first impression energy.</div></div>
+  </div>
+
+  <div class="card" style="margin-top:0.75rem;">
+    <div class="card-title"><i class="ti ti-brain" aria-hidden="true"></i> Mental Preparation</div>
+    <div class="back-item"><div class="back-cat">Mindset</div><div class="back-desc">You've done 92 days of work. You've earned the confidence you feel. Walk in knowing exactly what you've built — not to show off, but because you know.</div></div>
+    <div class="back-item"><div class="back-cat">Goals</div><div class="back-desc">Set 1–2 social goals for the first week: introduce yourself to someone new in each class, start a conversation you wouldn't have had before.</div></div>
+    <div class="back-item"><div class="back-cat">Continue</div><div class="back-desc">Your gym access may change from Planet Fitness free pass — plan how to maintain training. Home workout routine, school gym, or paid membership.</div></div>
+  </div>
+</div>
+
+<!-- MISTAKES TAB -->
+<div class="tab" id="tab-mistakes">
+  <div class="tab-intro">
+    These mistakes will kill your progress. Most people who fail their transformation don't fail because of lack of knowledge — they fail because of these patterns.
+  </div>
+
+  <div class="section-title">Common Mistakes to Avoid</div>
+
+  <div class="mistake-card">
+    <div class="mistake-title">Training without eating enough</div>
+    <div class="mistake-fix">You cannot build muscle in a caloric deficit. If you're not gaining 0.5–1 lb/week, eat more. <strong>Fix: Track calories in Cronometer for at least 2 weeks.</strong></div>
+  </div>
+  <div class="mistake-card">
+    <div class="mistake-title">Skipping legs</div>
+    <div class="mistake-fix">Legs are 60% of your muscle mass. Skipping them is cosmetic suicide and kills overall testosterone response. <strong>Fix: Legs are mandatory every Thursday, no negotiation.</strong></div>
+  </div>
+  <div class="mistake-card">
+    <div class="mistake-title">Ego lifting / using bad form</div>
+    <div class="mistake-fix">Bad form = no muscle activation + injury risk. A 135lb squat with perfect form builds more than a 200lb squat that's a quarter rep. <strong>Fix: Film yourself. Look up proper form videos before each exercise.</strong></div>
+  </div>
+  <div class="mistake-card">
+    <div class="mistake-title">Inconsistent sleep schedule</div>
+    <div class="mistake-fix">Staying up late on weekends destroys your Monday–Wednesday energy and hormones. <strong>Fix: Same bedtime 7 days a week. Maximum 1 hour variance ever.</strong></div>
+  </div>
+  <div class="mistake-card">
+    <div class="mistake-title">Over-applying hair products</div>
+    <div class="mistake-fix">Too much sea salt spray = crunchy. Too much clay = greasy. Less is more — you can always add, can't remove. <strong>Fix: Start with half the amount you think you need.</strong></div>
+  </div>
+  <div class="mistake-card">
+    <div class="mistake-title">Skipping sunscreen</div>
+    <div class="mistake-fix">One summer of skipping SPF accelerates aging and creates sun damage that won't be visible for years but is happening now. <strong>Fix: SPF 50 is the last step every single morning, no matter what.</strong></div>
+  </div>
+  <div class="mistake-card">
+    <div class="mistake-title">Expecting visible results in 2 weeks</div>
+    <div class="mistake-fix">Muscle building takes 6–8 weeks to become visually apparent. Quitting at week 3 is quitting right before the payoff. <strong>Fix: Commit to 90 days before evaluating. Trust the compound effect.</strong></div>
+  </div>
+  <div class="mistake-card">
+    <div class="mistake-title">Only focusing on appearance, ignoring confidence and behavior</div>
+    <div class="mistake-fix">You can have a great physique and still come across insecure. Physical change without social/mental development is incomplete. <strong>Fix: Do the confidence challenges. They're not optional.</strong></div>
+  </div>
+  <div class="mistake-card">
+    <div class="mistake-title">Drinking calories</div>
+    <div class="mistake-fix">Soda, juice, energy drinks add massive sugar with no satiety. These wreck skin, energy, and body composition simultaneously. <strong>Fix: Water, black coffee, green tea. Nothing else liquid except milk/protein shakes.</strong></div>
+  </div>
+  <div class="mistake-card">
+    <div class="mistake-title">Comparing to others on social media</div>
+    <div class="mistake-fix">Every fitness influencer you see is using specific lighting, angles, pumping before photos, and often years of training. You're competing with yourself — 92 days ago vs now. <strong>Fix: Mute fitness influencer accounts. Only look at your own progress photos.</strong></div>
+  </div>
+</div>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  function toggleDay(header) {
+    const content = header.nextElementSibling;
+    const icon = header.querySelector('i');
+    const isOpen = header.classList.contains('open');
+    header.classList.toggle('open', !isOpen);
+    content.classList.toggle('open', !isOpen);
+    icon.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+  }
+
+  const habits = [
+    { name: 'Gym session', icon: 'ti-barbell' },
+    { name: 'Skincare AM + PM', icon: 'ti-droplet' },
+    { name: 'Protein target hit (160g)', icon: 'ti-egg' },
+    { name: '3L+ water', icon: 'ti-bottle' },
+    { name: '10,000 steps', icon: 'ti-shoe' },
+    { name: 'Morning sunlight', icon: 'ti-sun' },
+    { name: 'In bed by 10 PM', icon: 'ti-moon' },
+    { name: 'Posture routine', icon: 'ti-user' },
+    { name: 'No social media past 9 PM', icon: 'ti-device-mobile-off' },
+  ];
+
+  const days = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+  const habitState = {};
+
+  const tracker = document.getElementById('habitTracker');
+  habits.forEach((habit, hi) => {
+    habitState[hi] = Array(7).fill(false);
+    const row = document.createElement('div');
+    row.className = 'habit-row';
+
+    const hdr = document.createElement('div');
+    hdr.className = 'habit-row-header';
+    hdr.innerHTML = `<span class="habit-name"><i class="ti ${habit.icon}" aria-hidden="true" style="font-size:14px;margin-right:6px;"></i>${habit.name}</span><span class="habit-streak" id="streak-${hi}">0 day streak</span>`;
+    row.appendChild(hdr);
+
+    const labels = document.createElement('div');
+    labels.className = 'day-labels';
+    days.forEach(d => {
+      const lc = document.createElement('div');
+      lc.className = 'day-label-cell';
+      lc.textContent = d;
+      labels.appendChild(lc);
+    });
+    row.appendChild(labels);
+
+    const week = document.createElement('div');
+    week.className = 'habit-week';
+    for (let di = 0; di < 7; di++) {
+      const cell = document.createElement('div');
+      cell.className = 'habit-day-cell';
+      cell.onclick = () => {
+        habitState[hi][di] = !habitState[hi][di];
+        cell.classList.toggle('done', habitState[hi][di]);
+        updateStreak(hi);
+      };
+      week.appendChild(cell);
+    }
+    row.appendChild(week);
+    tracker.appendChild(row);
+  });
+
+  function updateStreak(hi) {
+    const arr = habitState[hi];
+    let streak = 0;
+    for (let i = 6; i >= 0; i--) {
+      if (arr[i]) streak++;
+      else break;
+    }
+    document.getElementById('streak-' + hi).textContent = streak + ' day streak';
+  }
+
+  const dailyItems = [
+    'Woke up at 6:30 AM (no snooze)',
+    'Morning sunlight 10+ min',
+    'AM skincare routine (all 5 steps)',
+    'Breakfast — protein target started',
+    'Morning posture routine (10 min)',
+    'Gym session completed',
+    'Post-workout shake / meal',
+    'Drank 3+ liters of water',
+    '10,000+ steps reached',
+    'PM skincare routine (all 4 steps)',
+    'Showered and groomed',
+    'No screens 1 hour before bed',
+    'In bed by 10:00 PM',
+  ];
+
+  const checklistEl = document.getElementById('dailyChecklist');
+  dailyItems.forEach((item, idx) => {
+    const div = document.createElement('div');
+    div.className = 'checklist-item';
+    div.innerHTML = `<div class="check-box" id="cb-${idx}"></div><span class="check-label" id="cl-${idx}">${item}</span>`;
+    div.onclick = () => {
+      const box = document.getElementById('cb-' + idx);
+      const label = document.getElementById('cl-' + idx);
+      box.classList.toggle('checked');
+      label.classList.toggle('checked');
+    };
+    checklistEl.appendChild(div);
+  });
+</script>
+
+</body>
+</html>
